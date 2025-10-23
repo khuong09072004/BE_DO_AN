@@ -1,0 +1,83 @@
+﻿## -------------------------
+## 🟢 ASP.NET Core / .NET Web API .gitignore
+## -------------------------
+
+# Build results
+bin/
+obj/
+out/
+artifacts/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio
+.vs/
+.vscode/
+.idea/
+
+# Logs
+*.log
+logs/
+log/
+
+# NuGet
+packages/
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+
+# Resharper / Rider
+_ReSharper*/
+*.DotSettings.user
+.idea/
+
+# Backup & cache
+*.bak
+*.tmp
+*.cache
+*.swp
+
+# Publish files
+wwwroot/
+node_modules/
+dist/
+build/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Environment / Secrets
+appsettings.Development.json
+appsettings.Production.json
+appsettings.Local.json
+secrets.json
+
+# Nếu bạn có connection string hoặc JWT key trong appsettings.json,
+# bạn cũng có thể ẩn luôn file đó:
+appsettings.json
+
+# Optional: Docker
+docker-compose.override.yml
+.env
+
+# Coverage / Testing
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# Database local files
+*.mdf
+*.ldf
+*.dbmdl
+*.sqlite
+
+# Others
+*.pdb
+*.mdb
