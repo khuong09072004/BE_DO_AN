@@ -7,7 +7,7 @@ using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// ✅ 1. Add services (đăng ký CORS TRƯỚC khi build)
+// --------------------- CORS ---------------------
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAll", policy =>
@@ -18,12 +18,13 @@ builder.Services.AddCors(options =>
     });
 });
 
+// --------------------- CONTROLLERS + DB ---------------------
 builder.Services.AddControllers();
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 builder.Services.AddEndpointsApiExplorer();
 
-// ✅ 2. Swagger + JWT
+// --------------------- SWAGGER ---------------------
 builder.Services.AddSwaggerGen(c =>
 {
     c.SwaggerDoc("v1", new() { Title = "LearningEnglishAPI", Version = "v1" });
@@ -54,8 +55,9 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
-// ✅ 3. JWT config
+// --------------------- AUTHENTICATION (JWT) ---------------------
 var key = Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]);
+
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
@@ -71,6 +73,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ClockSkew = TimeSpan.Zero
         };
 
+        // Cho phép token gửi qua header Authorization
         options.Events = new JwtBearerEvents
         {
             OnMessageReceived = context =>
@@ -88,10 +91,10 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 
-// ✅ 4. Build app
+// --------------------- BUILD APP ---------------------
 var app = builder.Build();
 
-// ✅ 5. Middleware
+// --------------------- MIDDLEWARE ---------------------
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -103,12 +106,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-
-// 👉 Phải đặt UseCors TRƯỚC Authentication & Authorization
 app.UseCors("AllowAll");
-
 app.UseAuthentication();
 app.UseAuthorization();
-
 app.MapControllers();
 app.Run();
